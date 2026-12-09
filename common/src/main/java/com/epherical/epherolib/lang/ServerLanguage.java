@@ -36,9 +36,12 @@ public class ServerLanguage extends Language {
 
     @Override
     public FormattedCharSequence getVisualOrder(FormattedText formattedText) {
-        return (sink)
-                -> formattedText.visit((style, str)
-                -> StringDecomposer.iterateFormatted(str, style, sink) ? Optional.empty() : FormattedText.STOP_ITERATION, Style.EMPTY).isPresent();
+        return sink -> formattedText.visitUnbounded(
+                (style, text) -> StringDecomposer.iterateFormatted(text, style, sink)
+                        ? Optional.empty()
+                        : FormattedText.STOP_ITERATION,
+                Style.EMPTY
+        ).isPresent();
     }
 
 }
